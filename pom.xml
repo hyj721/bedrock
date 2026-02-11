@@ -10,7 +10,9 @@
     <packaging>pom</packaging>
     <modules>
         <module>bedrock-bom</module>
-        <module>bedrock-common</module>
+        <module>bedrock-outbox-spring-boot-starter</module>
+        <module>bedrock-web-core</module>
+        <module>bedrock-spring-boot-starter-web</module>
     </modules>
 
     <properties>
@@ -32,13 +34,16 @@
                 <scope>import</scope>
             </dependency>
 
-            <dependency>
-                <groupId>io.github.hyj721</groupId>
-                <artifactId>bedrock-common</artifactId>
-                <version>${revision}</version>
-            </dependency>
         </dependencies>
     </dependencyManagement>
+
+    <dependencies>
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <scope>provided</scope>
+        </dependency>
+    </dependencies>
 
     <build>
         <plugins>
