@@ -1,2 +1,0 @@
-org.springframework.boot.autoconfigure.EnableAutoConfiguration=\
-  io.github.hyj721.bedrock.outbox.autoconfigure.BedrockOutboxAutoConfiguration
