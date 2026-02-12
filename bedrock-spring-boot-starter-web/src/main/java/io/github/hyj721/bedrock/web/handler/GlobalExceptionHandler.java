@@ -11,7 +11,7 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
-import javax.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletRequest;
 
 /**
  * 全局异常处理器，拦截 Controller 层抛出的异常并转换为统一的 {@link Result} 响应。
@@ -70,7 +70,7 @@ public class GlobalExceptionHandler {
      * @param defaultMessage 回退消息
      * @return 本地化后的消息
      */
-    private String resolveMessage(String code, String defaultMessage) {
+    protected String resolveMessage(String code, String defaultMessage) {
         return messageSource.getMessage(
                 "error." + code, null, defaultMessage, LocaleContextHolder.getLocale());
     }
