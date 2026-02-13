@@ -29,6 +29,11 @@
                 <artifactId>bedrock-outbox-spring-boot-starter</artifactId>
                 <version>${project.version}</version>
             </dependency>
+            <dependency>
+                <groupId>io.github.hyj721</groupId>
+                <artifactId>bedrock-designpattern-spring-boot-starter</artifactId>
+                <version>${project.version}</version>
+            </dependency>
         </dependencies>
     </dependencyManagement>
 </project>

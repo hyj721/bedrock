@@ -13,6 +13,7 @@
         <module>bedrock-outbox-spring-boot-starter</module>
         <module>bedrock-web-core</module>
         <module>bedrock-web-spring-boot-starter</module>
+        <module>bedrock-designpattern-spring-boot-starter</module>
     </modules>
 
     <properties>
