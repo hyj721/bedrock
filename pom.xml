@@ -12,7 +12,7 @@
         <module>bedrock-bom</module>
         <module>bedrock-outbox-spring-boot-starter</module>
         <module>bedrock-web-core</module>
-        <module>bedrock-spring-boot-starter-web</module>
+        <module>bedrock-web-spring-boot-starter</module>
     </modules>
 
     <properties>
