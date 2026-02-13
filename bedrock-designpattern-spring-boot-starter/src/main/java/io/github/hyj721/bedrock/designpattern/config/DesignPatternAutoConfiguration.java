@@ -1,5 +1,6 @@
 package io.github.hyj721.bedrock.designpattern.config;
 
+import io.github.hyj721.bedrock.designpattern.chain.config.ChainAutoConfiguration;
 import io.github.hyj721.bedrock.designpattern.strategy.config.StrategyAutoConfiguration;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.context.annotation.Configuration;
@@ -15,6 +16,6 @@ import org.springframework.context.annotation.Import;
 @Configuration
 @ConditionalOnProperty(prefix = "bedrock.designpattern", name = "enabled",
         havingValue = "true", matchIfMissing = true)
-@Import({StrategyAutoConfiguration.class})
+@Import({StrategyAutoConfiguration.class, ChainAutoConfiguration.class})
 public class DesignPatternAutoConfiguration {
 }
