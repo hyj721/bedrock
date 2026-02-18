@@ -1,40 +1,53 @@
-package io.github.hyj721.bedrock.cache.core;
+package io.github.hyj721.bedrock.cache.toolkit;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import io.github.hyj721.bedrock.cache.exception.CacheException;
+import lombok.RequiredArgsConstructor;
 
 /**
- * 缓存反序列化工具类，统一 Builder 的反序列化逻辑。
+ * 缓存序列化/反序列化工具类。
  *
  * @author Yijin Hu
  */
-public final class CacheDeserializeUtil {
+@RequiredArgsConstructor
+public class CacheDeserializeUtil {
 
-    private CacheDeserializeUtil() {
+    private final ObjectMapper objectMapper;
+
+    /**
+     * 将对象序列化为 JSON 字符串。
+     *
+     * @param value 目标对象
+     * @return JSON 字符串
+     */
+    public String serialize(Object value) {
+        if (value == null) {
+            return null;
+        }
+        if (value instanceof String str) {
+            return str;
+        }
+        try {
+            return objectMapper.writeValueAsString(value);
+        } catch (JsonProcessingException e) {
+            throw new CacheException("序列化缓存值失败", e);
+        }
     }
 
     /**
-     * 将 JSON 字符串反序列化为目标类型。
+     * 将 JSON 字符串反序列化为指定 Class 类型。
      *
-     * @param value         原始字符串
-     * @param key           缓存 key（用于异常日志）
-     * @param clazz         目标类型（与 typeReference 二选一）
-     * @param typeReference 泛型类型引用（与 clazz 二选一）
-     * @param objectMapper  Jackson ObjectMapper
+     * @param value 原始字符串
+     * @param clazz 目标 Class
+     * @param <T>   泛型
      * @return 反序列化后的对象
      */
     @SuppressWarnings("unchecked")
-    public static <T> T deserialize(String value, String key,
-                                    Class<T> clazz, TypeReference<T> typeReference,
-                                    ObjectMapper objectMapper) {
-        if (typeReference != null) {
-            try {
-                return objectMapper.readValue(value, typeReference);
-            } catch (JsonProcessingException e) {
-                throw new CacheException("反序列化缓存值失败, key: " + key, e);
-            }
+    public <T> T deserialize(String value, Class<T> clazz) {
+        if (value == null) {
+            return null;
         }
         if (clazz != null && String.class.isAssignableFrom(clazz)) {
             return (T) value;
@@ -42,7 +55,26 @@ public final class CacheDeserializeUtil {
         try {
             return objectMapper.readValue(value, clazz);
         } catch (JsonProcessingException e) {
-            throw new CacheException("反序列化缓存值失败, key: " + key, e);
+            throw new CacheException("反序列化缓存值失败", e);
+        }
+    }
+
+    /**
+     * 将 JSON 字符串反序列化为指定 TypeReference 类型。
+     *
+     * @param value         原始字符串
+     * @param typeReference 目标泛型类型引用
+     * @param <T>           泛型
+     * @return 反序列化后的对象
+     */
+    public <T> T deserialize(String value, TypeReference<T> typeReference) {
+        if (value == null) {
+            return null;
+        }
+        try {
+            return objectMapper.readValue(value, typeReference);
+        } catch (JsonProcessingException e) {
+            throw new CacheException("反序列化缓存值失败", e);
         }
     }
 }

@@ -21,13 +21,24 @@ public class RedisKeySerializer implements InitializingBean, RedisSerializer<Str
 
     @Override
     public byte[] serialize(String key) throws SerializationException {
+        if (key == null) {
+            return new byte[0];
+        }
         String builderKey = keyPrefix + key;
         return builderKey.getBytes(charset);
     }
 
     @Override
     public String deserialize(byte[] bytes) throws SerializationException {
-        return new String(bytes, charset);
+        if (bytes == null || bytes.length == 0) {
+            return null;
+        }
+        String fullKey = new String(bytes, charset);
+        // 剥离前缀，保持 serialize / deserialize 对称
+        if (!keyPrefix.isEmpty() && fullKey.startsWith(keyPrefix)) {
+            return fullKey.substring(keyPrefix.length());
+        }
+        return fullKey;
     }
 
     @Override
