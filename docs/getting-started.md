@@ -18,6 +18,6 @@
 
 | 组件 | artifactId | 说明 |
 |------|-----------|------|
-| Web Starter | `bedrock-spring-boot-starter-web` | 统一返回体、异常处理、requestId 追踪、i18n |
+| Web Starter | `bedrock-spring-boot-starter-web` | 统一返回体、异常处理、requestId 追踪 |
 | Web Core | `bedrock-web-core` | 纯 Java 库（无 Spring 依赖） |
 | Outbox Starter | `bedrock-outbox-spring-boot-starter` | Outbox 模式事务性消息 |

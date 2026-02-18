@@ -49,18 +49,6 @@ public enum UserErrorCode implements IErrorCode {
 <pattern>%d{HH:mm:ss.SSS} [%X{requestId}] %-5level %logger{36} - %msg%n</pattern>
 ```
 
-## i18n
-
-放置资源文件，按 `error.{错误码}` 为 key，框架根据 `Accept-Language` 自动切换：
-
-```properties
-# messages.properties
-error.A001001=用户不存在
-
-# messages_en.properties
-error.A001001=User not found
-```
-
 ## 配置项
 
 ```yaml
